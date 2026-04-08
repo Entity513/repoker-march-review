@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Re:Poker 3月振り返りレポート | 2026</title>
+<style>
+  :root {
+    --bg: #0E0D0B;
+    --text: #F0EDE6;
+    --muted: #B8B3A8;
+    --gold: #E8C547;
+    --green: #47E8A0;
+    --blue: #47A0E8;
+    --orange: #E87047;
+    --red: #E84747;
+    --purple: #A047E8;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Hiragino Kaku Gothic Pro', 'ヒラギノ角ゴ Pro', 'Yu Gothic', '游ゴシック', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(14, 13, 11, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  .nav-logo span { color: var(--muted); font-weight: 400; font-size: 0.8rem; margin-left: 0.5rem; }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(232,197,71,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title .accent { color: var(--gold); }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--muted);
+    margin-bottom: 3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .hero-meta-item .label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hero-meta-item .value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 3rem;
+  }
+
+  .section-number {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.15;
+    letter-spacing: -0.04em;
+    display: block;
+    margin-bottom: -1rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .section-title .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.2em 0.7em;
+    border-radius: 2px;
+    margin-left: 0.75rem;
+    vertical-align: middle;
+    position: relative;
+    top: -3px;
+  }
+
+  .tag-gold { background: rgba(232,197,71,0.15); color: var(--gold); }
+  .tag-green { background: rgba(71,232,160,0.15); color: var(--green); }
+  .tag-blue { background: rgba(71,160,232,0.15); color: var(--blue); }
+  .tag-orange { background: rgba(232,112,71,0.15); color: var(--orange); }
+  .tag-red { background: rgba(232,71,71,0.15); color: var(--red); }
+  .tag-purple { background: rgba(160,71,232,0.15); color: var(--purple); }
+
+  .section-desc {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 600px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .card:hover {
+    border-color: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem; }
+
+  @media (max-width: 900px) {
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* ── KPI CARDS ── */
+  .kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .kpi-gold::before { background: linear-gradient(90deg, var(--gold), transparent); }
+  .kpi-green::before { background: linear-gradient(90deg, var(--green), transparent); }
+  .kpi-blue::before { background: linear-gradient(90deg, var(--blue), transparent); }
+  .kpi-orange::before { background: linear-gradient(90deg, var(--orange), transparent); }
+  .kpi-purple::before { background: linear-gradient(90deg, var(--purple), transparent); }
+
+  .kpi-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .kpi-value {
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .kpi-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* ── INITIATIVE CARDS ── */
+  .initiative-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .initiative-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .icon-gold { background: rgba(232,197,71,0.12); }
+  .icon-green { background: rgba(71,232,160,0.12); }
+  .icon-blue { background: rgba(71,160,232,0.12); }
+  .icon-orange { background: rgba(232,112,71,0.12); }
+  .icon-purple { background: rgba(160,71,232,0.12); }
+
+  .initiative-title {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .initiative-body {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .initiative-result {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    margin-top: 0.25rem;
+  }
+
+  .result-gold { background: rgba(232,197,71,0.08); border-left: 2px solid var(--gold); color: var(--gold); }
+  .result-green { background: rgba(71,232,160,0.08); border-left: 2px solid var(--green); color: var(--green); }
+  .result-blue { background: rgba(71,160,232,0.08); border-left: 2px solid var(--blue); color: var(--blue); }
+  .result-orange { background: rgba(232,112,71,0.08); border-left: 2px solid var(--orange); color: var(--orange); }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 2rem 0;
+  }
+
+  .flow-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.25rem 1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    min-width: 130px;
+    max-width: 160px;
+    gap: 0.5rem;
+  }
+
+  .flow-item .flow-icon { font-size: 1.6rem; }
+  .flow-item .flow-label { font-size: 0.78rem; font-weight: 700; }
+  .flow-item .flow-sub { font-size: 0.68rem; color: var(--muted); line-height: 1.4; }
+
+  .flow-arrow {
+    color: var(--gold);
+    font-size: 1.4rem;
+    padding: 0 0.25rem;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 700px) {
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+
+  /* ── FUNNEL ── */
+  .funnel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 2rem 0;
+  }
+
+  .funnel-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 8px;
+    padding: 0.85rem 1.5rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: transform 0.2s;
+  }
+
+  .funnel-step:hover { transform: scaleX(1.01); }
+
+  .funnel-step .step-label { flex: 1; }
+  .funnel-step .step-num { font-size: 1.1rem; font-weight: 900; }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--green), var(--blue));
+    opacity: 0.3;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -1.75rem;
+    top: 5px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+  }
+
+  .timeline-period {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-body {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  /* ── CHALLENGE CARDS ── */
+  .challenge-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .challenge-num {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .challenge-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .challenge-body {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .challenge-action {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* ── COLLAB ── */
+  .collab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    .collab-grid { grid-template-columns: 1fr; }
+  }
+
+  .collab-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .collab-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.05;
+  }
+
+  .collab-card.purple-accent::after { background: var(--purple); }
+  .collab-card.blue-accent::after { background: var(--blue); }
+  .collab-card.gold-accent::after { background: var(--gold); }
+
+  .collab-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .collab-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .collab-items li {
+    font-size: 0.83rem;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .collab-items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ── NEXT MONTH ── */
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .action-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .action-priority {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .priority-high { color: var(--orange); }
+  .priority-mid { color: var(--blue); }
+  .priority-base { color: var(--green); }
+
+  .action-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .action-body {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── SUPPORT ── */
+  .support-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .support-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .support-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .support-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .support-body { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25em 0.65em;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  .badge-gold { background: rgba(232,197,71,0.15); color: var(--gold); }
+  .badge-green { background: rgba(71,232,160,0.15); color: var(--green); }
+  .badge-blue { background: rgba(71,160,232,0.15); color: var(--blue); }
+  .badge-orange { background: rgba(232,112,71,0.15); color: var(--orange); }
+
+  /* ── INSIGHT BOX ── */
+  .insight-box {
+    background: rgba(232,197,71,0.04);
+    border: 1px solid rgba(232,197,71,0.15);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    line-height: 1.7;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .insight-box .insight-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* ── PASSPORT VISUAL ── */
+  .passport-visual {
+    background: linear-gradient(135deg, rgba(232,197,71,0.06), rgba(232,197,71,0.02));
+    border: 1px solid rgba(232,197,71,0.2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  .passport-stat {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .passport-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  .passport-divider {
+    width: 1px;
+    background: var(--card-border);
+    margin: 0 2rem;
+  }
+
+  .passport-stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+  }
+
+  .passport-stat-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 2rem;
+    border-right: 1px solid var(--card-border);
+  }
+
+  .passport-stat-block:last-child { border-right: none; }
+
+  @media (max-width: 600px) {
+    .passport-stat-block {
+      padding: 1rem;
+      border-right: none;
+      border-bottom: 1px solid var(--card-border);
+      width: 100%;
+    }
+    .passport-stat-block:last-child { border-bottom: none; }
+  }
+
+  /* ── RATE CHANGE VISUAL ── */
+  .rate-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .rate-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .rate-box.before { border-color: rgba(232,71,71,0.2); }
+  .rate-box.after { border-color: rgba(71,232,160,0.2); }
+
+  .rate-period {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .rate-value {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 0.4rem;
+  }
+
+  .rate-desc { font-size: 0.78rem; color: var(--muted); }
+
+  .rate-arrow {
+    font-size: 1.5rem;
+    color: var(--gold);
+    text-align: center;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--card-border);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  footer .footer-logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-6px); }
+  }
+
+  /* ── PHASE BAR ── */
+  .phase-bar {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .phase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .phase-title { font-size: 0.9rem; font-weight: 700; }
+  .phase-score { font-size: 0.8rem; font-weight: 700; }
+
+  .progress-track {
+    height: 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+
+  .phase-note { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; }
+
+  /* ── FADE IN ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Re:Poker <span>月次レポート</span></div>
+  <ul class="nav-links">
+    <li><a href="#overview">概要</a></li>
+    <li><a href="#initiatives">施策</a></li>
+    <li><a href="#results">成果</a></li>
+    <li><a href="#challenges">課題</a></li>
+    <li><a href="#collab">連携</a></li>
+    <li><a href="#next">来月</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Monthly Report</div>
+  <h1 class="hero-title">
+    <span class="accent">3月</span>振り返り<br>レポート
+  </h1>
+  <p class="hero-subtitle">Re:Poker / 大阪 ・ 2026.03</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="label">Phase</span>
+      <span class="value">グランドOPEN後 第1月目</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">エリア</span>
+      <span class="value">大阪・心斎橋</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">フォーカス</span>
+      <span class="value">基盤構築・コミュニティ形成</span>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <span>↓</span>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────
+     00 NUMBERS — 売上・集客
+───────────────────────────────────────── -->
+<section id="numbers" class="fade-in" style="padding-bottom:1rem;">
+  <div class="section-header">
+    <span class="section-number">00</span>
+    <h2 class="section-title">3月 数字サマリー <span class="tag tag-gold">Numbers</span></h2>
+    <p class="section-desc">3月営業日: 25日間 / 数値基準日: 3月30日時点</p>
+  </div>
+
+  <!-- 売上 / 人件費 / 客単価 / シャンパン -->
+  <div class="grid-4" style="margin-bottom:1rem;">
+    <div class="kpi-card kpi-gold" style="text-align:center;">
+      <div class="kpi-label">売上</div>
+      <div class="kpi-value" style="color:var(--gold); font-size:2.1rem;">9,888,600円</div>
+      <div class="kpi-note">3月30日時点</div>
+    </div>
+    <div class="kpi-card kpi-orange" style="text-align:center;">
+      <div class="kpi-label">人件費</div>
+      <div class="kpi-value" style="color:var(--orange); font-size:2.1rem;">4,049,742円</div>
+      <div class="kpi-note">労務コスト実績</div>
+    </div>
+    <div class="kpi-card kpi-green" style="text-align:center;">
+      <div class="kpi-label">平均客単価</div>
+      <div class="kpi-value" style="color:var(--green); font-size:2.1rem;">11,000円</div>
+      <div class="kpi-note">3月実績</div>
+    </div>
+    <div class="kpi-card kpi-blue" style="text-align:center;">
+      <div class="kpi-label">シャンパン売上</div>
+      <div class="kpi-value" style="color:var(--blue); font-size:2.1rem;">1,400,000円</div>
+      <div class="kpi-note">月間売上内訳</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="kpi-card kpi-green" style="text-align:center;">
+      <div class="kpi-label">新規人数</div>
+      <div class="kpi-value" style="color:var(--green); font-size:2.4rem;">319人</div>
+      <div class="kpi-note">3月30日時点</div>
+    </div>
+    <div class="kpi-card kpi-purple" style="text-align:center;">
+      <div class="kpi-label">リピーター人数</div>
+      <div class="kpi-value" style="color:var(--purple); font-size:2.4rem;">482人</div>
+      <div class="kpi-note">3月30日時点</div>
+    </div>
+  </div>
+
+  <!-- 新規集客動線 内訳 -->
+  <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:2rem;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+      <div style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted);">新規集客 動線内訳（319人）</div>
+      <div style="font-size:0.75rem; color:var(--muted);">人数 / 構成比</div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:0.8rem;">
+      <div style="display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:1rem;">
+        <div style="font-size:0.84rem; font-weight:700;"><span style="font-size:1.05rem;">𝕏</span> Xりい個人</div>
+        <div style="height:10px; background:rgba(255,255,255,0.05); border-radius:5px; overflow:hidden;"><div style="height:100%; width:27.6%; background:linear-gradient(90deg,var(--blue),rgba(71,160,232,0.4));"></div></div>
+        <div style="text-align:right; font-size:0.86rem; color:var(--blue); font-weight:800;">88人 / 27.6%</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:1rem;">
+        <div style="font-size:0.84rem; font-weight:700;"><span style="font-size:1.05rem;">𝕏</span> X公式</div>
+        <div style="height:10px; background:rgba(255,255,255,0.05); border-radius:5px; overflow:hidden;"><div style="height:100%; width:26.6%; background:linear-gradient(90deg,#6bb9ff,rgba(107,185,255,0.4));"></div></div>
+        <div style="text-align:right; font-size:0.86rem; color:#6bb9ff; font-weight:800;">85人 / 26.6%</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:1rem;">
+        <div style="font-size:0.84rem; font-weight:700;"><span>👥</span> 友人紹介</div>
+        <div style="height:10px; background:rgba(255,255,255,0.05); border-radius:5px; overflow:hidden;"><div style="height:100%; width:25.1%; background:linear-gradient(90deg,var(--green),rgba(71,232,160,0.4));"></div></div>
+        <div style="text-align:right; font-size:0.86rem; color:var(--green); font-weight:800;">80人 / 25.1%</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:1rem;">
+        <div style="font-size:0.84rem; font-weight:700;"><span>🔎</span> Google検索</div>
+        <div style="height:10px; background:rgba(255,255,255,0.05); border-radius:5px; overflow:hidden;"><div style="height:100%; width:6.0%; background:linear-gradient(90deg,var(--gold),rgba(232,197,71,0.4));"></div></div>
+        <div style="text-align:right; font-size:0.86rem; color:var(--gold); font-weight:800;">19人 / 6.0%</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:1rem;">
+        <div style="font-size:0.84rem; font-weight:700;"><span>📍</span> Googleマップ</div>
+        <div style="height:10px; background:rgba(255,255,255,0.05); border-radius:5px; overflow:hidden;"><div style="height:100%; width:4.1%; background:linear-gradient(90deg,#e8c547,rgba(232,197,71,0.3));"></div></div>
+        <div style="text-align:right; font-size:0.86rem; color:#e8c547; font-weight:800;">13人 / 4.1%</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:1rem;">
+        <div style="font-size:0.84rem; font-weight:700;"><span>▶</span> YouTube</div>
+        <div style="height:10px; background:rgba(255,255,255,0.05); border-radius:5px; overflow:hidden;"><div style="height:100%; width:2.8%; background:linear-gradient(90deg,var(--red),rgba(232,71,71,0.35));"></div></div>
+        <div style="text-align:right; font-size:0.86rem; color:var(--red); font-weight:800;">9人 / 2.8%</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:1rem;">
+        <div style="font-size:0.84rem; font-weight:700;"><span>📸</span> Instagram広告</div>
+        <div style="height:10px; background:rgba(255,255,255,0.05); border-radius:5px; overflow:hidden;"><div style="height:100%; width:2.8%; background:linear-gradient(90deg,var(--purple),rgba(160,71,232,0.35));"></div></div>
+        <div style="text-align:right; font-size:0.86rem; color:var(--purple); font-weight:800;">9人 / 2.8%</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:1rem;">
+        <div style="font-size:0.84rem; font-weight:700;"><span>🪧</span> 看板</div>
+        <div style="height:10px; background:rgba(255,255,255,0.05); border-radius:5px; overflow:hidden;"><div style="height:100%; width:1.3%; background:linear-gradient(90deg,var(--orange),rgba(232,112,71,0.35));"></div></div>
+        <div style="text-align:right; font-size:0.86rem; color:var(--orange); font-weight:800;">4人 / 1.3%</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:1rem;">
+        <div style="font-size:0.84rem; font-weight:700;"><span>📦</span> その他</div>
+        <div style="height:10px; background:rgba(255,255,255,0.05); border-radius:5px; overflow:hidden;"><div style="height:100%; width:3.8%; background:linear-gradient(90deg,#b8b3a8,rgba(184,179,168,0.35));"></div></div>
+        <div style="text-align:right; font-size:0.86rem; color:#b8b3a8; font-weight:800;">12人 / 3.8%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ─────────────────────────────────────────
+     01 OVERVIEW
+───────────────────────────────────────── -->
+<section id="overview" class="fade-in">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">今月のサマリー <span class="tag tag-gold">Overview</span></h2>
+    <p class="section-desc">グランドオープン直後の初月。単発集客ではなく、継続来店を生む仕組みとコミュニティ形成を軸に動いた。</p>
+  </div>
+
+  <!-- Month theme -->
+  <div style="background: linear-gradient(135deg, rgba(232,197,71,0.06), rgba(71,160,232,0.04)); border: 1px solid rgba(232,197,71,0.15); border-radius: 16px; padding: 2rem; margin-bottom: 2rem;">
+    <div style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:0.75rem;">今月のテーマ</div>
+    <div style="font-size:clamp(1.1rem, 2.5vw, 1.5rem); font-weight:800; line-height:1.5;">
+      「単発集客」から「継続来店の仕組み」へ<br>
+      <span style="color:var(--muted); font-size:0.85rem; font-weight:400;">顧客管理・レート調整・報酬設計・マニュアル整備を同時進行</span>
+    </div>
+  </div>
+
+  <!-- Progress bars -->
+  <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:2.5rem;">
+    <div class="phase-bar">
+      <div class="phase-header">
+        <span class="phase-title">🗂️ 顧客管理基盤</span>
+        <span class="phase-score" style="color:var(--green)">完了</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:90%; background:linear-gradient(90deg,var(--green),rgba(71,232,160,0.4))"></div></div>
+      <div class="phase-note">LINE公式でタグ管理構築・セグメント配信体制確立</div>
+    </div>
+    <div class="phase-bar">
+      <div class="phase-header">
+        <span class="phase-title">🎯 リングゲーム改善</span>
+        <span class="phase-score" style="color:var(--green)">完了</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:85%; background:linear-gradient(90deg,var(--gold),rgba(232,197,71,0.4))"></div></div>
+      <div class="phase-note">10%10bb → 10%5bb 変更。口コミ大幅改善・他店常連の来店開始</div>
+    </div>
+    <div class="phase-bar">
+      <div class="phase-header">
+        <span class="phase-title">📋 マニュアル整備</span>
+        <span class="phase-score" style="color:var(--orange)">70%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:70%; background:linear-gradient(90deg,var(--orange),rgba(232,112,71,0.4))"></div></div>
+      <div class="phase-note">オペ・コンセプト・SNS運用は共有済み。接客フレーズは4月対応</div>
+    </div>
+    <div class="phase-bar">
+      <div class="phase-header">
+        <span class="phase-title">📱 SNS・認知拡大</span>
+        <span class="phase-score" style="color:var(--blue)">継続中</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:60%; background:linear-gradient(90deg,var(--blue),rgba(71,160,232,0.4))"></div></div>
+      <div class="phase-note">競合コミュニティへのアプローチ実施。自動化ツール導入準備中</div>
+    </div>
+    <div class="phase-bar">
+      <div class="phase-header">
+        <span class="phase-title">🔍 SEO/MEO</span>
+        <span class="phase-score" style="color:var(--red)">要強化</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:20%; background:linear-gradient(90deg,var(--red),rgba(232,71,71,0.4))"></div></div>
+      <div class="phase-note">4月に公式HP公開・ドメイン統一・ポーカーメディア立ち上げ予定</div>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="grid-4">
+    <div class="kpi-card kpi-gold">
+      <div class="kpi-label">プライズマッチ Re:Vengers</div>
+      <div class="kpi-value" style="color:var(--gold)">64</div>
+      <div class="kpi-note">エントリー数 ・ 総額60万保証</div>
+    </div>
+    <div class="kpi-card kpi-green">
+      <div class="kpi-label">JOPT連携 新規来店</div>
+      <div class="kpi-value" style="color:var(--green)">〜20</div>
+      <div class="kpi-note">ドリンクチケット経由（推計）</div>
+    </div>
+    <div class="kpi-card kpi-blue">
+      <div class="kpi-label">7日間皆勤</div>
+      <div class="kpi-value" style="color:var(--blue)">1名</div>
+      <div class="kpi-note">Passport上位者・毎日来店</div>
+    </div>
+    <div class="kpi-card kpi-orange">
+      <div class="kpi-label">ドリンクチケット配布</div>
+      <div class="kpi-value" style="color:var(--orange)">100枚</div>
+      <div class="kpi-note">JOPT大阪連携分（総額5万円）</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ─────────────────────────────────────────
+     02 INITIATIVES
+───────────────────────────────────────── -->
+<section id="initiatives" class="fade-in">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">今月の動き <span class="tag tag-blue">Initiatives</span></h2>
+    <p class="section-desc">5つの柱で施策を実施。CRM・ゲーム改善・インセンティブ・オペ整備・SNS認知。</p>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline" style="margin-bottom:3rem;">
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--gold)"></div>
+      <div class="timeline-period">3月上旬〜中旬</div>
+      <div class="timeline-title">顧客管理基盤の整備</div>
+      <div class="timeline-body">グランドオープン ハイローラー参加者の情報をLINE公式でタグ付け整理。イベント参加者セグメントへの個別営業DMが送れる体制が完成。月末の60万保証プライズマッチでは実際にタグを活用して個別DMを配信。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--blue)"></div>
+      <div class="timeline-period">3月中旬〜下旬</div>
+      <div class="timeline-title">リングゲームレート変更</div>
+      <div class="timeline-body">大阪エリア取り決め（10%10bbキャップ）からプレイヤーFBと競合環境を踏まえ10%5bbへ変更。他店舗の常連プレイヤーが来店開始。口コミ評価が大幅改善。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--green)"></div>
+      <div class="timeline-period">3月 毎週月曜日</div>
+      <div class="timeline-title">Weekly Passportトーナメント開始</div>
+      <div class="timeline-body">上位3名に「1週間トーナメント無料パス」を配布。上位3名いずれも週4回以上来店。1名は7日間全日来店を達成。54エントリーを記録し、他店常連を取り込む結果に。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--orange)"></div>
+      <div class="timeline-period">3月 継続</div>
+      <div class="timeline-title">初回来店スタンプカード配布</div>
+      <div class="timeline-body">新規顧客に次回から約1万円分利用可能なスタンプカードを配布。離脱防止・2回目来店の動機づけを目的とした施策。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--purple)"></div>
+      <div class="timeline-period">3月 継続</div>
+      <div class="timeline-title">SNS・競合コミュニティアプローチ</div>
+      <div class="timeline-body">キャストの空き時間を活用し、アトラス・ホワイト・むさぽ・ルーツなど大阪ポーカープレイヤーコミュニティへフォロー&いいね。特にアトラスのプライズマッチRTキャンペーン参加者に継続アプローチ。</div>
+    </div>
+  </div>
+
+  <!-- Initiative Detail Cards -->
+  <div class="grid-2" style="margin-bottom:1rem;">
+    <div class="initiative-card">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div class="initiative-icon icon-gold">🗂️</div>
+        <div>
+          <div class="initiative-title">LINE CRM・タグ管理</div>
+          <div style="margin-top:0.2rem;"><span class="badge badge-gold">CRM</span></div>
+        </div>
+      </div>
+      <div class="initiative-body">ハイローラー参加者の顧客情報を整理しタグ付けを実施。一斉告知からセグメント個別DMへシフト。</div>
+      <div class="initiative-result result-gold">→ プッシュ型マーケティング基盤の完成</div>
+    </div>
+
+    <div class="initiative-card">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div class="initiative-icon icon-blue">♠️</div>
+        <div>
+          <div class="initiative-title">リングゲームレート最適化</div>
+          <div style="margin-top:0.2rem;"><span class="badge badge-blue">Ring Game</span></div>
+        </div>
+      </div>
+      <div class="rate-compare" style="margin-top:0.75rem;">
+        <div class="rate-box before">
+          <div class="rate-period">変更前</div>
+          <div class="rate-value" style="color:var(--red)">10%<br><small style="font-size:0.9rem;">10bb</small></div>
+          <div class="rate-desc">大阪取り決め準拠</div>
+        </div>
+        <div class="rate-arrow">→</div>
+        <div class="rate-box after">
+          <div class="rate-period">変更後</div>
+          <div class="rate-value" style="color:var(--green)">10%<br><small style="font-size:0.9rem;">5bb</small></div>
+          <div class="rate-desc">3月最終週〜</div>
+        </div>
+      </div>
+      <div class="initiative-result result-green">→ 口コミ大改善・他店常連プレイヤーの来店開始</div>
+    </div>
+  </div>
+
+  <!-- Passport Visual -->
+  <div class="passport-visual" style="margin-bottom:1rem;">
+    <div style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">Weekly Passport Tournament — 効果測定</div>
+    <div class="passport-stats">
+      <div class="passport-stat-block">
+        <div class="passport-stat">54</div>
+        <div class="passport-label">エントリー数</div>
+      </div>
+      <div class="passport-stat-block">
+        <div class="passport-stat">3名</div>
+        <div class="passport-label">週4回以上来店</div>
+      </div>
+      <div class="passport-stat-block">
+        <div class="passport-stat">1名</div>
+        <div class="passport-label">7日間全日来店</div>
+      </div>
+      <div class="passport-stat-block">
+        <div class="passport-stat">月曜</div>
+        <div class="passport-label">最も入りにくい曜日</div>
+      </div>
+    </div>
+    <div class="insight-box">
+      <span class="insight-icon">💡</span>
+      <span>単発プライズではなく「継続来店を促す報酬設計」が有効なことを実証。インセンティブを来店回数にリンクさせることで、プレイヤーの行動変容が起きやすくなる。今後の施策設計の軸になる発見。</span>
+    </div>
+  </div>
+
+  <!-- Referral flow -->
+  <div style="margin-top:2rem;">
+    <div style="font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:1rem;">紹介の連鎖フロー（リング改善後）</div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-icon">🔧</div>
+        <div class="flow-label">レート改善</div>
+        <div class="flow-sub">10%5bbへ変更</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">
+        <div class="flow-icon">😊</div>
+        <div class="flow-label">口コミ改善</div>
+        <div class="flow-sub">評価が大幅アップ</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">
+        <div class="flow-icon">🃏</div>
+        <div class="flow-label">他店常連来店</div>
+        <div class="flow-sub">コア層が形成</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">
+        <div class="flow-icon">👥</div>
+        <div class="flow-label">友人紹介</div>
+        <div class="flow-sub">プレイヤーが友人を連れてくる</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">
+        <div class="flow-icon">🔄</div>
+        <div class="flow-label">紹介の循環</div>
+        <div class="flow-sub">また別の友人を連れてくる</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ─────────────────────────────────────────
+     03 RESULTS
+───────────────────────────────────────── -->
+<section id="results" class="fade-in">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">成果 <span class="tag tag-green">Results</span></h2>
+    <p class="section-desc">施策別の定量・定性の成果をまとめる。</p>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:1rem;">
+
+    <!-- Result 1 -->
+    <div class="card" style="border-left: 3px solid var(--gold);">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+        <span class="badge badge-gold">LINE CRM</span>
+        <span style="font-size:1rem; font-weight:700;">プッシュ型マーケティング基盤の確立</span>
+      </div>
+      <p style="font-size:0.85rem; color:var(--muted); line-height:1.7;">60万保証プライズマッチでタグを活用した個別営業DMを実施。一斉告知から「対象者に絞ったDM」へシフトし、イベント集客の精度が向上。</p>
+    </div>
+
+    <!-- Result 2 -->
+    <div class="card" style="border-left: 3px solid var(--green);">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+        <span class="badge badge-green">Ring Game</span>
+        <span style="font-size:1rem; font-weight:700;">他店常連プレイヤーの流入・コアプレイヤー形成</span>
+      </div>
+      <p style="font-size:0.85rem; color:var(--muted); line-height:1.7;">レート変更後、口コミが大幅改善。他店常連プレイヤーが来店開始し、Re:Pokerのリングゲームのコアとなるプレイヤーが複数名形成された。紹介連鎖も始動。</p>
+    </div>
+
+    <!-- Result 3 -->
+    <div class="card" style="border-left: 3px solid var(--blue);">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+        <span class="badge badge-blue">Tournament</span>
+        <span style="font-size:1rem; font-weight:700;">Weekly Passport：54エントリー・月曜稼働率の向上</span>
+      </div>
+      <p style="font-size:0.85rem; color:var(--muted); line-height:1.7;">月曜開催ながら54エントリーを達成。「お得なトーナメント」という口コミが広がり、周辺店舗で同様施策がないことで他店常連を獲得。来店継続インセンティブ設計の有効性が実証された。</p>
+    </div>
+
+    <!-- Result 4 -->
+    <div class="card" style="border-left: 3px solid var(--orange);">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+        <span class="badge badge-orange">SNS</span>
+        <span style="font-size:1rem; font-weight:700;">競合イベント比エントリー超え</span>
+      </div>
+      <p style="font-size:0.85rem; color:var(--muted); line-height:1.7;">競合コミュニティへの継続的アプローチの結果、アトラスで行われた同種イベントよりもエントリー数が多い結果を達成。SNS地道施策の成果が表れ始めている。</p>
+    </div>
+
+    <!-- Result 5 -->
+    <div class="card" style="border-left: 3px solid var(--purple);">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+        <span class="badge" style="background:rgba(160,71,232,0.15);color:var(--purple);">深夜稼働</span>
+        <span style="font-size:1rem; font-weight:700;">深夜帯のゲーム稼働が安定化</span>
+      </div>
+      <p style="font-size:0.85rem; color:var(--muted); line-height:1.7;">3月最終週では深夜帯でもリングゲームが複数卓稼働。トーナメントのエントリー数も伸長。新規来店者がリピーターとして定着する流れが形成されてきている。</p>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ─────────────────────────────────────────
+     04 CHALLENGES
+───────────────────────────────────────── -->
+<section id="challenges" class="fade-in">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">課題 <span class="tag tag-orange">Challenges</span></h2>
+    <p class="section-desc">現時点で未解決・要強化の3領域。4月の打ち手と紐付けて整理。</p>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:1rem;">
+
+    <div class="challenge-card">
+      <div class="challenge-num" style="background:rgba(232,71,71,0.12); color:var(--red);">01</div>
+      <div>
+        <div class="challenge-title">SEO / MEO — 検索流入が弱い</div>
+        <div class="challenge-body">検索上位に表示されておらず、オーガニック流入がほぼない状態。旧GPTドメインが検索上に残存しているが、Re:Pokerドメインへの移行は完了済み。</div>
+        <div class="challenge-action">→ 4月：公式HP公開・系列サイトリンク獲得・Lite three記事連携・GGPLサブドメインでポーカーメディア立ち上げ検討</div>
+      </div>
+    </div>
+
+    <div class="challenge-card">
+      <div class="challenge-num" style="background:rgba(232,197,71,0.12); color:var(--gold);">02</div>
+      <div>
+        <div class="challenge-title">接客マニュアル — フレーズ・アテンド未統一</div>
+        <div class="challenge-body">方向性は共有されているが、具体的な挨拶フレーズ・席案内・アテンド方法・空き時間の声かけなど細かい接客動作が統一されていない。</div>
+        <div class="challenge-action">→ 急ぎでフレーズ・動作を含む接客マニュアルを作成・共有（4月最優先）</div>
+      </div>
+    </div>
+
+    <div class="challenge-card">
+      <div class="challenge-num" style="background:rgba(71,160,232,0.12); color:var(--blue);">03</div>
+      <div>
+        <div class="challenge-title">深夜営業 — トラブル対応・他店関係構築</div>
+        <div class="challenge-body">深夜トラブル対応マニュアルが未整備。大阪ポーカーマーケットでの立ち回りポジションを作るためにも、周辺店舗への挨拶・関係構築が必要。</div>
+        <div class="challenge-action">→ 深夜対応マニュアル整備・周辺店舗への挨拶回りを4月中に実施</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ─────────────────────────────────────────
+     05 COLLAB
+───────────────────────────────────────── -->
+<section id="collab" class="fade-in">
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2 class="section-title">他店舗連携 <span class="tag tag-purple">Collaboration</span></h2>
+    <p class="section-desc">サキュバス・西日本ルームとの連携構想と、必要な支援事項。</p>
+  </div>
+
+  <div class="collab-grid" style="margin-bottom:1.5rem;">
+
+    <div class="collab-card purple-accent">
+      <div class="collab-title">
+        <span style="font-size:1.3rem;">🌙</span>
+        <span>サキュバスとの連携</span>
+      </div>
+      <ul class="collab-items">
+        <li>シーシャの出前文化（難波）を活用してサキュバスから仕入れ・出前の検討（ミミさんと要相談）</li>
+        <li>深夜営業でサキュバスキャストにドリンカーとして参加してもらう</li>
+        <li>ディーラー志望の人材にディーラー教育を提供</li>
+        <li>ドリンカー → ディーラーへのキャリアパス構築で長期人材育成</li>
+      </ul>
+    </div>
+
+    <div class="collab-card blue-accent">
+      <div class="collab-title">
+        <span style="font-size:1.3rem;">🃏</span>
+        <span>西日本ポーカールームとの連携</span>
+      </div>
+      <ul class="collab-items">
+        <li>合同ランキングの導入検討</li>
+        <li>大型イベントでの相互告知・送客</li>
+        <li>プレイヤーが複数店舗を回遊する仕組みづくり</li>
+        <li>名古屋ひなさんからの提案：イベントチケット配布等の協力</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Org/Collab Diagram -->
+  <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:2rem;">
+    <div style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); margin-bottom:1.5rem;">連携構造 イメージ図</div>
+
+    <div style="display:flex; flex-direction:column; align-items:center; gap:1rem;">
+      <!-- Center -->
+      <div style="background:rgba(232,197,71,0.1); border:1px solid rgba(232,197,71,0.25); border-radius:12px; padding:1rem 2.5rem; font-weight:800; font-size:1.1rem; color:var(--gold);">
+        Re:Poker 大阪
+      </div>
+
+      <!-- Arrows -->
+      <div style="display:flex; gap:2rem; flex-wrap:wrap; justify-content:center;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0.5rem; text-align:center;">
+          <div style="font-size:0.75rem; color:var(--muted);">↑↓</div>
+          <div style="background:rgba(160,71,232,0.1); border:1px solid rgba(160,71,232,0.2); border-radius:10px; padding:0.75rem 1.25rem; font-size:0.82rem; font-weight:700; color:var(--purple);">サキュバス<br><span style="font-size:0.7rem; color:var(--muted); font-weight:400;">人材・シーシャ連携</span></div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0.5rem; text-align:center;">
+          <div style="font-size:0.75rem; color:var(--muted);">↑↓</div>
+          <div style="background:rgba(71,160,232,0.1); border:1px solid rgba(71,160,232,0.2); border-radius:10px; padding:0.75rem 1.25rem; font-size:0.82rem; font-weight:700; color:var(--blue);">西日本ポーカールーム<br><span style="font-size:0.7rem; color:var(--muted); font-weight:400;">回遊・ランキング・送客</span></div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0.5rem; text-align:center;">
+          <div style="font-size:0.75rem; color:var(--muted);">↑↓</div>
+          <div style="background:rgba(232,197,71,0.1); border:1px solid rgba(232,197,71,0.2); border-radius:10px; padding:0.75rem 1.25rem; font-size:0.82rem; font-weight:700; color:var(--gold);">JOPT / スペイディ / TPC<br><span style="font-size:0.7rem; color:var(--muted); font-weight:400;">イベント連携・相互告知</span></div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0.5rem; text-align:center;">
+          <div style="font-size:0.75rem; color:var(--muted);">↑↓</div>
+          <div style="background:rgba(71,232,160,0.1); border:1px solid rgba(71,232,160,0.2); border-radius:10px; padding:0.75rem 1.25rem; font-size:0.82rem; font-weight:700; color:var(--green);">名古屋 ひなさん<br><span style="font-size:0.7rem; color:var(--muted); font-weight:400;">チケット配布・協力</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ─────────────────────────────────────────
+     06 SUPPORT
+───────────────────────────────────────── -->
+<section class="fade-in">
+  <div class="section-header">
+    <span class="section-number">06</span>
+    <h2 class="section-title">必要支援 <span class="tag tag-red">Support Needed</span></h2>
+    <p class="section-desc">オーナー・会社側へ依頼したいこと。</p>
+  </div>
+
+  <div class="support-list">
+    <div class="support-item">
+      <div class="support-icon" style="background:rgba(232,71,71,0.12);">🔍</div>
+      <div>
+        <div class="support-title">SEO / MEO 強化</div>
+        <div class="support-body">プロモーション部と連携してSEO・MEO改善を推進。公式HP公開・ドメインパワー強化・外部リンク獲得を4月に実行予定。</div>
+      </div>
+    </div>
+    <div class="support-item">
+      <div class="support-icon" style="background:rgba(160,71,232,0.12);">🤝</div>
+      <div>
+        <div class="support-title">ミミさんとのミーティング設定</div>
+        <div class="support-body">サキュバスとの具体的な連携内容（シーシャ・人材・深夜体制）を検討するため、ミミさんとの打ち合わせの機会をセットしていただきたい。</div>
+      </div>
+    </div>
+    <div class="support-item">
+      <div class="support-icon" style="background:rgba(232,197,71,0.12);">🎯</div>
+      <div>
+        <div class="support-title">イベントチームとの連携</div>
+        <div class="support-body">スペイディ・TPC JOPT大阪など今後のイベントでの協力体制について、イベントチームと相談の場を設けたい。</div>
+      </div>
+    </div>
+    <div class="support-item">
+      <div class="support-icon" style="background:rgba(71,160,232,0.12);">🌐</div>
+      <div>
+        <div class="support-title">西日本ポーカールーム連携の枠組み</div>
+        <div class="support-body">合同ランキング・相互告知・送客などのプレイヤー回遊施策を実現するため、会社レベルでの枠組み構築のサポートをいただきたい。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ─────────────────────────────────────────
+     07 NEXT MONTH
+───────────────────────────────────────── -->
+<section id="next" class="fade-in">
+  <div class="section-header">
+    <span class="section-number">07</span>
+    <h2 class="section-title">4月の打ち手 <span class="tag tag-green">Next Actions</span></h2>
+    <p class="section-desc">3月の基盤を活かして攻める月。6つの柱で実行。</p>
+  </div>
+
+  <div class="action-grid">
+
+    <div class="action-card" style="border-top:2px solid var(--orange);">
+      <div class="action-priority priority-high">🔥 最優先</div>
+      <div class="action-title">LINE CRM強化・セグメント配信</div>
+      <div class="action-body">タグ管理を深化させ、告知ではなく「個別営業に近いプッシュ型」のDM配信を実施。顧客属性に合わせた訴求でリピート率を上げる。</div>
+    </div>
+
+    <div class="action-card" style="border-top:2px solid var(--orange);">
+      <div class="action-priority priority-high">🔥 最優先</div>
+      <div class="action-title">接客マニュアルの整備・共有</div>
+      <div class="action-body">挨拶フレーズ・席案内・アテンド・空き時間の声かけを含む具体的な接客マニュアルを急ぎで作成・スタッフに共有する。</div>
+    </div>
+
+    <div class="action-card" style="border-top:2px solid var(--blue);">
+      <div class="action-priority priority-mid">📌 重要</div>
+      <div class="action-title">MEO：来店後アンケート自動送信</div>
+      <div class="action-body">AIツールで来店後3時間以内にアンケートを自動送信し、Googleマップ口コミ投稿を促進。検索流入と評価の底上げを図る。</div>
+    </div>
+
+    <div class="action-card" style="border-top:2px solid var(--blue); background:linear-gradient(135deg, rgba(71,160,232,0.14), rgba(71,160,232,0.03)); border:1px solid rgba(71,160,232,0.25); grid-column: span 2;">
+      <div class="action-priority priority-mid" style="font-size:0.75rem;">📌 重要施策</div>
+      <div class="action-title" style="font-size:1.15rem; display:flex; align-items:center; gap:0.5rem;">
+        <span style="font-size:1.25rem;">𝕏</span> X自動フォロー・いいねシステム導入
+      </div>
+      <div class="action-body" style="font-size:0.9rem; color:var(--text);">
+        競合イベント参加者・競合フォロワーへの自動アプローチシステムをテスト導入。アカウント制限リスクを確認しながら段階的に拡張し、有効性が確認できれば他店舗への導入支援まで展開する。
+      </div>
+      <div style="display:flex; justify-content:flex-start; margin-top:0.2rem;">
+        <a href="https://69cbffeba509e458a797fe4b--fantastic-beignet-3eb1ab.netlify.app" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:0.5rem; text-decoration:none; background:var(--blue); color:#0E0D0B; padding:0.7rem 1rem; border-radius:8px; font-size:0.82rem; font-weight:800; letter-spacing:0.04em;">
+          詳細はこちら
+          <span style="font-size:0.9rem;">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="action-card" style="border-top:2px solid var(--gold);">
+      <div class="action-priority priority-base">✅ 実行</div>
+      <div class="action-title">SEO：公式HP公開・メディア掲載</div>
+      <div class="action-body">公式HPを4月中に公開。系列サイトからのリンク獲得・Lite three記事連携・既存ポーカーメディアへの掲載営業で検索流入を確保。GGPLサブドメインのポーカーメディア立ち上げも検討。</div>
+    </div>
+
+    <div class="action-card" style="border-top:2px solid var(--green);">
+      <div class="action-priority priority-base">✅ 実行</div>
+      <div class="action-title">西日本連携：プライズマッチ・ランキング</div>
+      <div class="action-body">西日本ポーカールームと連携したプライズマッチチケット配布・対抗戦・ポイントランキングを設計。プレイヤーが店舗間を回遊する仕組みを構築する。名古屋ひなさんとの協力も実施。</div>
+    </div>
+
+  </div>
+
+  <!-- Priority Matrix -->
+  <div style="margin-top:2.5rem; background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:2rem;">
+    <div style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); margin-bottom:1.5rem;">4月 優先度マトリクス</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--card-border);">
+      <div style="background:var(--bg); padding:1.25rem;">
+        <div style="font-size:0.72rem; color:var(--orange); font-weight:700; letter-spacing:0.1em; margin-bottom:0.75rem;">🔥 高インパクト・急ぎ</div>
+        <div style="font-size:0.83rem; color:var(--muted); display:flex; flex-direction:column; gap:0.4rem;">
+          <span>→ 接客マニュアル整備</span>
+          <span>→ LINE CRM強化</span>
+          <span>→ MEOアンケート自動送信</span>
+        </div>
+      </div>
+      <div style="background:var(--bg); padding:1.25rem;">
+        <div style="font-size:0.72rem; color:var(--blue); font-weight:700; letter-spacing:0.1em; margin-bottom:0.75rem;">📌 高インパクト・計画的に</div>
+        <div style="font-size:0.83rem; color:var(--muted); display:flex; flex-direction:column; gap:0.4rem;">
+          <span>→ X自動フォロー導入</span>
+          <span>→ 西日本連携・回遊施策</span>
+          <span>→ サキュバスミーティング</span>
+        </div>
+      </div>
+      <div style="background:var(--bg); padding:1.25rem;">
+        <div style="font-size:0.72rem; color:var(--gold); font-weight:700; letter-spacing:0.1em; margin-bottom:0.75rem;">⚡ 素早くこなす</div>
+        <div style="font-size:0.83rem; color:var(--muted); display:flex; flex-direction:column; gap:0.4rem;">
+          <span>→ 深夜対応マニュアル</span>
+          <span>→ 周辺店舗への挨拶回り</span>
+        </div>
+      </div>
+      <div style="background:var(--bg); padding:1.25rem;">
+        <div style="font-size:0.72rem; color:var(--green); font-weight:700; letter-spacing:0.1em; margin-bottom:0.75rem;">📅 中長期で進める</div>
+        <div style="font-size:0.83rem; color:var(--muted); display:flex; flex-direction:column; gap:0.4rem;">
+          <span>→ 公式HP・SEO強化</span>
+          <span>→ GGPLメディア立ち上げ</span>
+          <span>→ 人材育成（ディーラー化）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Re:Poker</div>
+  <div>大阪・心斎橋 筋2-6-14 アクロスビル5F</div>
+  <div style="margin-top:0.4rem; color:rgba(184,179,168,0.5); font-size:0.72rem;">3月振り返りレポート ・ 2026.03 ・ Nothing but Re-entry</div>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Progress bar animation
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const fills = e.target.querySelectorAll('.progress-fill');
+        fills.forEach(f => {
+          const w = f.style.width;
+          f.style.width = '0';
+          setTimeout(() => { f.style.width = w; }, 100);
+        });
+        barObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.phase-bar').forEach(el => barObserver.observe(el));
+</script>
+</body>
+</html>
